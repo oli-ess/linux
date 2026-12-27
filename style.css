@@ -45,3 +45,20 @@ button{
     margin: 5px 5px 5px 0;
     cursor: pointer;
 }
+.bar {
+  display: flex;
+  height: 50px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#windows-part {
+  background: #0071e3;
+  width: 100%;
+}
+
+#linux-part {
+  background: #ff9500;
+  width: 0%;
+
+}

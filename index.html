@@ -39,12 +39,17 @@
   <p> A disk is like a cabinet. Windows and Linux each get a drawer of their own</p>
 <p>The disk has 500 GB.</p>
   <p>Windows uses 200 GB.</p>
+
   <div class="game">
     <input type="range" id="size" min="0" max="500" value="0">
     <p id="size-text"></p>
      <button id="erase">Delete everything and install Linux</button>
         <button id="alongside">Install Linux alongside Windows</button>
         <p id="disk-result"></p>
+          <div class="bar">
+    <div id="windows-part"></div>
+    <div id="linux-part"></div>
+  </div>
 
   </div>
 </div>
@@ -82,9 +87,14 @@ document.getElementById("key").addEventListener("click", () => {
 });
 const size = document.getElementById("size");
 const sizeText = document.getElementById("size-text");
+const linuxPart = document.getElementById("linux-part");
+const windowsPart = document.getElementById("windows-part");
 
 size.addEventListener("input", () => {
   sizeText.textContent = size.value + " GB";
+  linuxPart.style.width = size.value / 5 + "%";
+  windowsPart.style.width = (100 - size.value / 5) + "%";
+
 });
 
 const diskResult = document.getElementById("disk-result");
