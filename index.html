@@ -31,6 +31,21 @@
         <button id="key">Press the boot menu key</button>
         <p id="boot-result"></p>
       </div>
+    </div>
+    <div id="disk">
+  <h2>Step 3: Install Linux on the disk</h2>
+  <p>Choose the size of the partition you want to create for Linux</p>
+  <p> A disk is like a cabinet. Windows and Linux each get a drawer of their own</p>
+<p>The disk has 500 GB.</p>
+  <p>Windows uses 200 GB.</p>
+  <div class="game">
+    <input type="range" id="size" min="0" max="500" value="0">
+    <p id="size-text"></p>
+     <button id="erase">Delete everything and install Linux</button>
+        <button id="alongside">Install Linux alongside Windows</button>
+        <p id="disk-result"></p>
+
+  </div>
 </div>
     <script>
   const result = document.getElementById("usb-result");
@@ -64,6 +79,29 @@ document.getElementById("key").addEventListener("click", () => {
     }
     booting = false;;
 });
+const size = document.getElementById("size");
+const sizeText = document.getElementById("size-text");
+
+size.addEventListener("input", () => {
+  sizeText.textContent = size.value + " GB";
+});
+
+const diskResult = document.getElementById("disk-result");
+document.getElementById("erase").addEventListener("click", () => {
+    diskResult.textContent = "EVERYTHING IS GONE! Installing Linux...";
+  });
+  document.getElementById("alongside").addEventListener("click", () => {
+    diskResult.textContent = "Installing Linux alongside Windows";
+    if (size.value < 25) {
+      diskResult.textContent += " (Warning: Not enough space  for Linux)";
+    }
+    else if (size.value > 300) {
+      diskResult.textContent += " (Warning: Not enough space for Windows)";
+    }
+    else {
+      diskResult.textContent += " (Installation successful)";
+    }
+  });
 
   </script>
 </body>
