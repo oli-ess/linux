@@ -20,6 +20,18 @@
         <p id="usb-result"></p>
       </div>
       </div>
+
+      <div id="boot">
+      <h2>Step 2: Boot from the USB stick</h2>
+      <p>Restart your computer and enter the boot menu</p>
+      <p> the key you press depends on your computer manufacturer
+      <a href="https://www.fixmestick.com/fixmestick/help/boot-menu-keys/">Here you can find your key </a> </p>
+      <div class="game">
+         <button id="restart">Restart your computer</button>
+        <button id="key">Press the boot menu key</button>
+        <p id="boot-result"></p>
+      </div>
+</div>
     <script>
   const result = document.getElementById("usb-result");
   document.getElementById("copy").addEventListener("click", () => {
@@ -28,6 +40,31 @@
   document.getElementById("flash").addEventListener("click", () => {
     result.textContent = "Enter the boot menu";
   });
-</script>
-  </body>
+  const bootResult = document.getElementById("boot-result");
+let booting = false;
+
+document.getElementById("restart").addEventListener("click", () => {
+  booting = true;
+  bootResult.textContent = "Restarting the computer...";
+  setTimeout(() => {
+   if (booting) {
+      bootResult.textContent = "Windows is starting up...";
+    }
+    booting = false;
+  
+  }, 2000);
+});
+
+document.getElementById("key").addEventListener("click", () => {
+   if (booting) {
+      bootResult.textContent = "Entering the boot menu...";
+    }
+    else{
+      bootResult.textContent = "You need to restart the computer first!";
+    }
+    booting = false;;
+});
+
+  </script>
+</body>
 </html>
