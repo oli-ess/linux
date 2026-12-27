@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to install a Linux distribution</title>
+  </head>
+  <body>
+    <h1>How to install a Linux distribution</h1>
+    <div id="usb">
+     <h2>Step 1: Make a bootable stick</h2>
+      <p>Go to <a href="https://linuxbasecamp.com/distros">linuxbasecamp</a></p>
+      <p>and choose your distribution</p>
+      <p>for beginners I recommend linux mint, ubuntu, zorin os</p>
+      <p>Download the iso-file of your distribution</p>
+      <p>Download <a href="https://rufus.ie/en/">Rufus</a> and make a bootable stick</p>
+      <div class="game">
+        <button id="copy">Copy the ISO onto the stick</button>
+        <button id="flash">Flash the ISO onto the stick via Rufus</button>
+        <p id="usb-result"></p>
+      </div>
+      </div>
+    <script>
+  const result = document.getElementById("usb-result");
+  document.getElementById("copy").addEventListener("click", () => {
+    result.textContent = "No bootable device found";
+  });
+  document.getElementById("flash").addEventListener("click", () => {
+    result.textContent = "Enter the boot menu";
+  });
+</script>
+  </body>
+</html>
