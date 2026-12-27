@@ -1,0 +1,47 @@
+*{
+    font-family: Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1{
+    font-size: 30px;
+    text-align: left;
+    margin: 3px 0px 10px 0px;
+}
+
+h2{
+    font-size: 20px;
+    text-align: left;
+    margin-top: 50px
+}
+p{
+    font-size: 16px;
+    text-align: left;
+}
+
+body{
+    padding: 40px;
+    line-height: 1.6;
+    margin: 0 auto;
+    background-color:#f5f5f7;
+    color:#1d1d1f;
+    max-width: 800px;
+}
+
+.game{
+    padding: 20px;
+    border-radius: 16px;
+    margin-top: 20px;
+    background: white;
+}
+
+button{
+   background: #0071e3;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    margin: 5px 5px 5px 0;
+    cursor: pointer;
+}
