@@ -54,11 +54,17 @@ button{
 
 #windows-part {
   background: #0071e3;
+  color: white;
+  font-weight: bold;
+  text-align: center;
   width: 100%;
 }
 
 #linux-part {
   background: #ff9500;
+  color: white;
+  font-weight: bold;
+  text-align: center;
   width: 0%;
 
 }
